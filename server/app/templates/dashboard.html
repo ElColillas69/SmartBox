@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block content %}
+<div id="devices"><p aria-busy="true">Loading your dry boxes…</p></div>
+<template id="device-tpl">
+  <section class="device">
+    <hgroup>
+      <h3 class="name"></h3>
+      <p><span class="badge"></span> <small class="seen"></small></p>
+    </hgroup>
+    <div class="grid tiles">
+      <article><small>Temperature</small><p class="big temp">–</p></article>
+      <article><small>Humidity</small><p class="big hum">–</p></article>
+      <article><small>Pressure (FSR)</small><p class="big pressure">–</p></article>
+      <article><small>Cookies</small><p class="big cookies">–</p></article>
+    </div>
+    <p class="alert" hidden></p>
+    <div class="grid">
+      <article><canvas class="chart-env"></canvas></article>
+      <article><canvas class="chart-pressure"></canvas></article>
+    </div>
+    <div class="grid">
+      <article>
+        <h5>Controls</h5>
+        <div role="group">
+          <button class="buzz secondary">Beep buzzer</button>
+          <select class="interval">
+            <option value="5">Every 5 s</option><option value="10" selected>Every 10 s</option>
+            <option value="30">Every 30 s</option><option value="60">Every 60 s</option>
+          </select>
+          <button class="set-interval secondary">Set interval</button>
+        </div>
+        <small class="cmd-result"></small>
+      </article>
+      <article><h5>Recent events</h5><ul class="events"></ul></article>
+    </div>
+  </section>
+</template>
+{% endblock %}
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4/dist/chart.umd.min.js"></script>
+<script src="/static/dashboard.js"></script>
+{% endblock %}
