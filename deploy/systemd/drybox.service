@@ -1,0 +1,18 @@
+[Unit]
+Description=Cookie Dry Box FastAPI app
+After=network.target mosquitto.service
+
+[Service]
+User=drybox
+Group=drybox
+WorkingDirectory=/opt/drybox/server
+EnvironmentFile=/opt/drybox/server/.env
+ExecStart=/opt/drybox/venv/bin/uvicorn app.main:app --host 127.0.0.1 --port 8000 --proxy-headers
+Restart=on-failure
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=/var/lib/drybox
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

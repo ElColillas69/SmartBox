@@ -1,0 +1,15 @@
+# On the Raspberry Pi: /etc/systemd/system/drybox-device.service
+[Unit]
+Description=Cookie Dry Box sensor publisher
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=pi
+WorkingDirectory=/home/pi/drybox/hardware
+ExecStart=/home/pi/drybox/venv/bin/python publisher.py
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
