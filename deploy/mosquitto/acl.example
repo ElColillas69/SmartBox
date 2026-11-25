@@ -1,0 +1,11 @@
+# /etc/mosquitto/acl
+# The web server can read every box's telemetry/status and send commands.
+user drybox-server
+topic read drybox/+/telemetry
+topic read drybox/+/status
+topic write drybox/+/cmd
+
+# Each device may only touch its own subtree: %u = its MQTT username (= device id)
+pattern write drybox/%u/telemetry
+pattern write drybox/%u/status
+pattern read drybox/%u/cmd
