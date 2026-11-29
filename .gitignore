@@ -20,3 +20,4 @@ venv/
 .idea/
 
 deploy/DEPLOY.md
+docs/ARCHITECTURE.md
