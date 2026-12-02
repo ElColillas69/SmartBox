@@ -10,13 +10,14 @@ async function api(path, opts = {}) {
 
 function fmtTime(iso) { return new Date(iso).toLocaleTimeString(); }
 
-function lineChart(canvas, datasets, y2) {
-  const scales = { x: { ticks: { maxTicksLimit: 8 } } };
-  if (y2) scales.y1 = { position: "right", grid: { drawOnChartArea: false } };
+function lineChart(canvas, datasets, scales) {
   return new Chart(canvas, {
     type: "line",
     data: { labels: [], datasets },
-    options: { animation: false, responsive: true, elements: { point: { radius: 0 } }, scales },
+    options: {
+      animation: false, responsive: true, elements: { point: { radius: 0 } },
+      scales: { x: { ticks: { maxTicksLimit: 8 } }, ...scales },
+    },
   });
 }
 
@@ -26,12 +27,16 @@ function buildCard(dev) {
   node.querySelector(".name").textContent = dev.name + " (" + dev.id + ")";
   charts[dev.id] = {
     env: lineChart(node.querySelector(".chart-env"), [
-      { label: "Temperature °C", data: [], borderColor: "#e53935" },
+      { label: "Temperature °C", data: [], borderColor: "#e53935", yAxisID: "y" },
       { label: "Humidity %", data: [], borderColor: "#1e88e5", yAxisID: "y1" },
-    ], true),
+    ], {
+      y: { type: "linear", position: "left", title: { display: true, text: "°C" } },
+      y1: { type: "linear", position: "right", min: 0, max: 100, grid: { drawOnChartArea: false },
+            title: { display: true, text: "%" } },
+    }),
     pressure: lineChart(node.querySelector(".chart-pressure"), [
       { label: "Pressure %", data: [], borderColor: "#8d6e63", fill: true, backgroundColor: "rgba(141,110,99,.15)" },
-    ]),
+    ], { y: { type: "linear", min: 0, max: 100 } }),
   };
   const result = node.querySelector(".cmd-result");
   const send = async (body) => {
